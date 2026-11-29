@@ -1,0 +1,46 @@
+AI4I 2020 DATA QUALITY REPORT
+========================================
+Total rows: 10000
+Total columns: 14
+Missing values: 0
+Duplicate rows: 0
+
+COLUMN DATA TYPES
+----------------------------------------
+UDI                          int64
+Product ID                     str
+Type                           str
+Air temperature [K]        float64
+Process temperature [K]    float64
+Rotational speed [rpm]       int64
+Torque [Nm]                float64
+Tool wear [min]              int64
+Machine failure              int64
+TWF                          int64
+HDF                          int64
+PWF                          int64
+OSF                          int64
+RNF                          int64
+
+MISSING VALUES PER COLUMN
+----------------------------------------
+UDI                        0
+Product ID                 0
+Type                       0
+Air temperature [K]        0
+Process temperature [K]    0
+Rotational speed [rpm]     0
+Torque [Nm]                0
+Tool wear [min]            0
+Machine failure            0
+TWF                        0
+HDF                        0
+PWF                        0
+OSF                        0
+RNF                        0
+
+MACHINE FAILURE DISTRIBUTION
+----------------------------------------
+Machine failure
+0    9661
+1     339
