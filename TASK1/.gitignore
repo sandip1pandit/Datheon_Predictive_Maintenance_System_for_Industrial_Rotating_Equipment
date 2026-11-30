@@ -1,3 +1,4 @@
+
 # Python cache
 __pycache__/
 *.py[cod]
@@ -22,7 +23,8 @@ data/processed/
 
 # Generated outputs and reports
 outputs/
-reports/
+reports/*
+!reports/*.md
 
 # Large secondary anomaly model
 models/isolation_forest.joblib
