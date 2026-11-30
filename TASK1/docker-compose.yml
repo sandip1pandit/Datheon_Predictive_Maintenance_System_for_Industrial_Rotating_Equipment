@@ -1,7 +1,9 @@
-
 services:
   predictive-maintenance-api:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+
     image: predictive-maintenance-api:v1
     container_name: predictive-maintenance-container
 
@@ -20,3 +22,34 @@ services:
       timeout: 10s
       retries: 3
       start_period: 10s
+
+  predictive-maintenance-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+
+    image: predictive-maintenance-dashboard:v1
+    container_name: predictive-maintenance-dashboard
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      PREDICTION_API_URL: http://predictive-maintenance-api:8000
+
+    depends_on:
+      predictive-maintenance-api:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

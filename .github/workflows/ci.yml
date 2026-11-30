@@ -1,0 +1,44 @@
+
+name: Predictive Maintenance CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Run API Tests
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: TASK1
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: TASK1/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install -r dashboard/requirements.txt
+
+      - name: Check Python syntax
+        run: |
+          python -m compileall -q src dashboard
+
+      - name: Run API tests
+        run: |
+          python -m pytest tests/ -v
