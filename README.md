@@ -31,13 +31,21 @@ The application is containerized with Docker and deployed using Render and Strea
 
 ## Dashboard Preview
 
-### Normal Prediction
+The interactive dashboard demonstrates three machine prediction scenarios based on submitted sensor readings.
+
+### 1. Normal
 
 ![Dashboard - Normal Prediction](TASK1/screenshots/dashboard-normal.png)
 
-### Elevated Risk Prediction
+### 2. Elevated Risk
 
 ![Dashboard - Elevated Risk](TASK1/screenshots/dashboard-elevated-risk.png)
+
+### 3. Failure Risk
+
+![Dashboard - Failure Risk](TASK1/screenshots/dashboard-failure-risk.png)
+
+Each scenario displays the model's estimated failure probability, prediction status, and corresponding dashboard alert.
 
 ## API Documentation
 
