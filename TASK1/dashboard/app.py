@@ -11,16 +11,19 @@ import plotly.graph_objects as go
 
 st.set_page_config(
     page_title="Predictive Maintenance Dashboard",
-    page_icon="🏭",
     layout="wide"
 )
 
-API_URL = os.getenv(
-    "PREDICTION_API_URL",
-    "http://127.0.0.1:8000"
-)
 
-st.title("🏭 Industrial Predictive Maintenance")
+try:
+    API_URL = st.secrets["PREDICTION_API_URL"]
+except (KeyError, FileNotFoundError):
+    API_URL = os.getenv(
+        "PREDICTION_API_URL",
+        "http://127.0.0.1:8000"
+    )
+
+st.title("Industrial Predictive Maintenance")
 st.caption("AI-powered machine failure prediction dashboard")
 
 # --------------------------------------------------
